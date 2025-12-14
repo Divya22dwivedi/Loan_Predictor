@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* ===== WAVE BACKGROUND ===== */
+        .wave {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 100%;
+            animation: waveMove 12s linear infinite;
+            z-index: -1;
+        }
+
+        .wave.wave2 {
+            bottom: -50px;
+            opacity: 0.2;
+            animation-duration: 18s;
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ===== FORM CARD ===== */
+        .container {
+            width: 460px;
+            margin: 60px auto;
+            padding: 30px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.35);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 10px;
+            display: block;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 9px;
+            margin-top: 4px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2c5364;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(to right, #0f2027, #2c5364);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.04);
+        }
+
+        .result {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wave"></div>
+<div class="wave wave2"></div>
+
+<div class="container">
+    <h2>🏦 Loan Approval Prediction</h2>
+
+    <form action="/predict" method="post">
+
+        <label>No of Dependents</label>
+        <input type="number" name="no_of_dependents" required>
+
+        <label>Annual Income</label>
+        <input type="number" name="income_annum" required>
+
+        <label>Loan Amount</label>
+        <input type="number" name="loan_amount" required>
+
+        <label>Loan Term</label>
+        <input type="number" name="loan_term" required>
+
+        <label>CIBIL Score</label>
+        <input type="number" name="cibil_score" required>
+
+        <label>Residential Assets Value</label>
+        <input type="number" name="residential_assets_value" required>
+
+        <label>Commercial Assets Value</label>
+        <input type="number" name="commercial_assets_value" required>
+
+        <label>Luxury Assets Value</label>
+        <input type="number" name="luxury_assets_value" required>
+
+        <label>Bank Asset Value</label>
+        <input type="number" name="bank_asset_value" required>
+
+        <!-- DROPDOWN: EDUCATION -->
+        <label>Education</label>
+        <select name="education" required>
+            <option value="">-- Select Education --</option>
+            <option value="0">Graduate</option>
+            <option value="1">Not Graduate</option>
+        </select>
+
+        <!-- DROPDOWN: SELF EMPLOYED -->
+        <label>Self Employed</label>
+        <select name="self_employed" required>
+            <option value="">-- Select Employment Status --</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <button type="submit">Predict Loan Status</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result">
+        {{ prediction_text }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
